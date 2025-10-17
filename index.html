@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guess The Word | DzCorps</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Favicon or icons can be added here if needed -->
+</head>
+
+<body>
+    <!-- Background animation -->
+    <div class="background-animation">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <div class="wrapper" role="main">
+        <!-- Digital Clock -->
+        <div class="digital-clock" id="digitalClock"></div>
+        <h1>Guess Word Game</h1>
+        <div class="content">
+            <!-- hidden focusable input for typing letters (mobile/keyboard) -->
+            <input type="text" class="type-input" maxlength="1" aria-label="Type a letter" />
+
+            <!-- decorative shapes for edgy look -->
+            <div class="decor">
+                <span class="shape s1" aria-hidden="true"></span>
+                <span class="shape s2" aria-hidden="true"></span>
+                <span class="shape s3" aria-hidden="true"></span>
+            </div>
+
+            <div class="word" aria-hidden="false" aria-label="Hidden word"></div>
+
+            <div class="stats">
+                <p>Games: <span class="games" aria-live="polite" aria-atomic="true">0</span></p>
+                <p>Wins: <span class="wins" aria-live="polite" aria-atomic="true">0</span></p>
+            </div>
+
+            <div class="info">
+                <p class="guess">Guesses: <span aria-live="polite" aria-atomic="true"></span></p>
+                <p class="wrong">Mistakes: <span aria-live="polite" aria-atomic="true"></span></p>
+                <p class="hint">Hint: <span aria-live="polite" aria-atomic="true"></span></p>
+            </div>
+
+            <!-- Settings (difficulty and theme) -->
+            <div class="settings" role="region" aria-label="Game settings">
+                <label for="difficulty">Difficulty:</label>
+                <select id="difficulty" aria-label="Select game difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+                <label for="theme">Theme:</label>
+                <select id="theme" aria-label="Select game theme">
+                    <option value="">Default</option>
+                    <option value="dark">Dark</option>
+                    <option value="light">Light</option>
+                    <option value="cyberpunk">Cyberpunk</option>
+                    <option value="retro">Retro</option>
+                    <option value="pastel">Pastel</option>
+                </select>
+                <label for="soundToggle">Sound:</label>
+                <button id="soundToggle" class="sound-toggle" aria-pressed="false" aria-label="Toggle sounds">🔊</button>
+                <!-- Theme presets: thumbnails + quick buttons -->
+                <div class="theme-presets" aria-label="Theme presets">
+                    <button type="button" class="preset-btn" data-theme="" title="Default" aria-pressed="false">
+                        <span class="swatch sw-default" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="preset-btn" data-theme="dark" title="Dark" aria-pressed="false">
+                        <span class="swatch sw-dark" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="preset-btn" data-theme="light" title="Light" aria-pressed="false">
+                        <span class="swatch sw-light" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="preset-btn" data-theme="cyberpunk" title="Cyberpunk" aria-pressed="false">
+                        <span class="swatch sw-cyberpunk" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="preset-btn" data-theme="retro" title="Retro" aria-pressed="false">
+                        <span class="swatch sw-retro" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="preset-btn" data-theme="pastel" title="Pastel" aria-pressed="false">
+                        <span class="swatch sw-pastel" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button class="reset" type="button">Reset Game</button>
+                <button class="showhint" type="button">Show Hint</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal overlay for messages -->
+    <div class="modal hidden" id="gameModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalBody">
+        <div class="modal-content">
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <p class="modal-body" id="modalBody"></p>
+            <div class="modal-actions">
+                <button class="modal-play" type="button">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <footer class="site-footer" role="contentinfo">
+        <p class="footer-note">Tip: Type letters on your keyboard or tap the card to open mobile keyboard. Theme & difficulty persist.</p>
+    </footer>
+
+    <!-- word list must load before index.js -->
+    <script src="words-db.js"></script>
+    <script src="index.js"></script>
+</body>
+
+</html>
